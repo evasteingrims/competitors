@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Competitors</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+      .layout {
+        display: flex;
+        height: 100vh;
+      }
+
+      .sidebar {
+        width: 200px;
+        flex-shrink: 0;
+        background: #1a1a2e;
+        color: #ccc;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .sidebar h1 {
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #666;
+        padding: 20px 16px 12px;
+      }
+
+      .sidebar nav a {
+        display: block;
+        padding: 10px 16px;
+        color: #bbb;
+        text-decoration: none;
+        font-size: 14px;
+        border-left: 3px solid transparent;
+        transition: all 0.15s;
+      }
+
+      .sidebar nav a:hover {
+        background: #ffffff0d;
+        color: #fff;
+      }
+
+      .sidebar nav a.active {
+        background: #ffffff12;
+        color: #fff;
+        border-left-color: #6c8ebf;
+      }
+
+      .content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .demo-frame {
+        display: none;
+        flex: 1;
+        overflow: hidden;
+      }
+
+      .demo-frame.active {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #univer-container {
+        flex: 1;
+      }
+
+      .demo-frame iframe {
+        flex: 1;
+        border: none;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <h1>Competitors</h1>
+        <nav>
+          <a href="#univer" class="active">Univer</a>
+          <a href="#univer-pro">Univer Pro</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div id="demo-univer" class="demo-frame active">
+          <div id="univer-container"></div>
+        </div>
+        <div id="demo-univer-pro" class="demo-frame">
+          <iframe src="__UNIVER_PRO_URL__" title="Univer Pro"></iframe>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+    <script>
+      document.querySelectorAll('.sidebar nav a').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault()
+          const target = link.getAttribute('href').slice(1)
+          document.querySelectorAll('.sidebar nav a').forEach(l => l.classList.remove('active'))
+          document.querySelectorAll('.demo-frame').forEach(f => f.classList.remove('active'))
+          link.classList.add('active')
+          document.getElementById('demo-' + target).classList.add('active')
+        })
+      })
+    </script>
+  </body>
+</html>

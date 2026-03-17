@@ -1,0 +1,7 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/universer-api/:path*", "destination": "https://UNIVER_SERVER_URL/universer-api/:path*" }
+  ]
+}
